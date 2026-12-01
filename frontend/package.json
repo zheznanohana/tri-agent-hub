@@ -1,0 +1,28 @@
+{
+  "name": "ai-hub-console",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "AI Hub 协同台 — tri-agent-bridge web console",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.0.2",
+    "elkjs": "^0.12.1",
+    "lucide-react": "^0.475.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.2"
+  }
+}

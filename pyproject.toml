@@ -1,0 +1,8 @@
+[project]
+name = "tri-agent-bridge"
+version = "0.1.0"
+description = "Thin MCP bridge enabling claude, codex, and agy CLIs to collaborate safely."
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.9.0",
+]

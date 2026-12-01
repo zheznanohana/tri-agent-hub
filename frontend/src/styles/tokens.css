@@ -1,0 +1,230 @@
+/* Design tokens — macOS 26 (Tahoe) Liquid Glass + Apple HIG.
+ * Two-layer model (liquid-glass.md):
+ *   1. Functional layer (floating sidebar, floating toolbar pills, inspector, command palette):
+ *      uses --glass-* translucent frosted surfaces over the scrolling content canvas.
+ *   2. Content layer (stage node cards, artifact cells, diff viewers):
+ *      strictly opaque pure solid-color blocks with zero blur.
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Ambient Content Backdrop (gives floating Liquid Glass depth to refract) */
+  --bg-canvas: #F3F2EE;
+  --bg-canvas-gradient: radial-gradient(900px 520px at 14% 10%, rgba(0, 122, 255, 0.08), transparent 62%),
+    radial-gradient(760px 480px at 84% 18%, rgba(196, 91, 59, 0.07), transparent 60%),
+    radial-gradient(820px 560px at 56% 88%, rgba(31, 122, 115, 0.07), transparent 65%),
+    linear-gradient(160deg, #F6F5F1 0%, #ECEAE2 100%);
+
+  /* Opaque Content Surfaces */
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-artifact: #E9E6DD;
+  --bg-control: rgba(28, 28, 30, 0.07);
+  --bg-control-hover: rgba(28, 28, 30, 0.12);
+  --bg-hover: rgba(28, 28, 30, 0.06);
+  --bg-pressed: rgba(28, 28, 30, 0.12);
+  --bg-selected: rgba(0, 122, 255, 0.13);
+
+  /* Liquid Glass Functional Layer (macOS 26 Tahoe regular glass) */
+  --glass-surface: rgba(252, 251, 248, 0.72);
+  --glass-sidebar: rgba(246, 244, 238, 0.70);
+  --glass-pill: rgba(255, 255, 255, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-outer-stroke: rgba(28, 28, 30, 0.10);
+  --glass-shadow: 0 10px 30px rgba(28, 28, 30, 0.09), 0 1px 3px rgba(28, 28, 30, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --border-hairline: rgba(28, 28, 30, 0.09);
+  --border-strong: rgba(28, 28, 30, 0.16);
+  --shadow-card: none;
+  --shadow-float: 0 18px 42px rgba(28, 28, 30, 0.16), 0 0 0 0.5px rgba(28, 28, 30, 0.10);
+
+  /* Pure Solid Role Card Fills (opaque) */
+  --agent-claude-fill: #F9E9E2;
+  --agent-codex-fill: #E0F1EE;
+  --agent-agy-fill: #E5EBF8;
+  --agent-jev-fill: #FAF0DC;
+  --agent-tokenplan-fill: #ECE9F6;
+  --agent-system-fill: #EAE7DF;
+
+  /* Text (>= 4.5:1 contrast) */
+  --text-primary: #1C1C1E;
+  --text-secondary: #4B4B52;
+  --text-tertiary: #6C6C73;
+  --text-on-accent: #FFFFFF;
+
+  /* Apple System Colors (vibrant macOS 26 tints) */
+  --accent: #007AFF;
+  --accent-hover: #0066D6;
+  --accent-tint-bg: rgba(0, 122, 255, 0.13);
+  --accent-tint-hover: rgba(0, 122, 255, 0.21);
+  --accent-tint-text: #0062CC;
+  --focus-ring: rgba(0, 122, 255, 0.42);
+
+  /* Semantic Tints */
+  --green-tint-bg: rgba(40, 167, 69, 0.14);
+  --green-tint-text: #157A39;
+  --red-tint-bg: rgba(255, 59, 48, 0.13);
+  --red-tint-text: #C62828;
+  --amber-tint-bg: rgba(255, 149, 0, 0.15);
+  --amber-tint-text: #9E5300;
+
+  /* Diff */
+  --diff-add-bg: rgba(30, 126, 72, 0.10);
+  --diff-add-gutter: rgba(30, 126, 72, 0.22);
+  --diff-add-text: #17633A;
+  --diff-del-bg: rgba(201, 53, 43, 0.09);
+  --diff-del-gutter: rgba(201, 53, 43, 0.20);
+  --diff-del-text: #A32A22;
+
+  /* Text-safe role/status labels */
+  --agent-claude-text: #B04728;
+  --agent-codex-text: #166E67;
+  --agent-agy-text: #2F4685;
+  --agent-jev-text: #945207;
+  --agent-tokenplan-text: #564C88;
+  --agent-system-text: #55595E;
+  --status-running-text: #0062CC;
+  --status-success-text: #157A39;
+  --status-waiting-text: #9E5300;
+  --status-error-text: #C62828;
+  --status-muted-text: #616166;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Ambient Dark Backdrop */
+  --bg-canvas: #161618;
+  --bg-canvas-gradient: radial-gradient(900px 520px at 14% 10%, rgba(10, 132, 255, 0.13), transparent 62%),
+    radial-gradient(760px 480px at 84% 18%, rgba(196, 91, 59, 0.11), transparent 60%),
+    radial-gradient(820px 560px at 56% 88%, rgba(45, 168, 158, 0.10), transparent 65%),
+    linear-gradient(160deg, #17171A 0%, #1F2024 100%);
+
+  /* Opaque Content Surfaces */
+  --bg-surface: #252528;
+  --bg-elevated: #2C2C30;
+  --bg-artifact: #2B2B30;
+  --bg-control: rgba(255, 255, 255, 0.10);
+  --bg-control-hover: rgba(255, 255, 255, 0.16);
+  --bg-hover: rgba(255, 255, 255, 0.08);
+  --bg-pressed: rgba(255, 255, 255, 0.14);
+  --bg-selected: rgba(10, 132, 255, 0.24);
+
+  /* Liquid Glass Functional Layer (dark Tahoe glass) */
+  --glass-surface: rgba(34, 34, 38, 0.72);
+  --glass-sidebar: rgba(28, 28, 32, 0.70);
+  --glass-pill: rgba(44, 44, 48, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-outer-stroke: rgba(0, 0, 0, 0.45);
+  --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --bg-glass: rgba(36, 36, 40, 0.78);
+  --border-hairline: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.19);
+  --shadow-card: none;
+  --shadow-float: 0 20px 48px rgba(0, 0, 0, 0.56), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+
+  /* Pure Solid Role Card Fills */
+  --agent-claude-fill: #372520;
+  --agent-codex-fill: #1C3230;
+  --agent-agy-fill: #22293D;
+  --agent-jev-fill: #352B1B;
+  --agent-tokenplan-fill: #2B263C;
+  --agent-system-fill: #2B2B30;
+
+  --text-primary: #F5F5F7;
+  --text-secondary: #B0B0B6;
+  --text-tertiary: #8E8E93;
+  --text-on-accent: #FFFFFF;
+
+  --accent: #0A84FF;
+  --accent-hover: #2E95FF;
+  --accent-tint-bg: rgba(10, 132, 255, 0.22);
+  --accent-tint-hover: rgba(10, 132, 255, 0.32);
+  --accent-tint-text: #64B2FF;
+  --focus-ring: rgba(10, 132, 255, 0.55);
+
+  --green-tint-bg: rgba(48, 209, 88, 0.18);
+  --green-tint-text: #5CE07E;
+  --red-tint-bg: rgba(255, 69, 58, 0.18);
+  --red-tint-text: #FF7B73;
+  --amber-tint-bg: rgba(255, 159, 10, 0.20);
+  --amber-tint-text: #FFB84D;
+
+  --diff-add-bg: rgba(70, 190, 120, 0.14);
+  --diff-add-gutter: rgba(70, 190, 120, 0.28);
+  --diff-add-text: #7FD6A0;
+  --diff-del-bg: rgba(240, 100, 90, 0.14);
+  --diff-del-gutter: rgba(240, 100, 90, 0.28);
+  --diff-del-text: #FF9A90;
+
+  --agent-claude-text: #F29A7C;
+  --agent-codex-text: #63CFC5;
+  --agent-agy-text: #9EB3EE;
+  --agent-jev-text: #F2B05E;
+  --agent-tokenplan-text: #BCB1EC;
+  --agent-system-text: #B8BCC2;
+  --status-running-text: #64B2FF;
+  --status-success-text: #5CE07E;
+  --status-waiting-text: #FFB84D;
+  --status-error-text: #FF7B73;
+  --status-muted-text: #A1A1A6;
+}
+
+:root {
+  --agent-claude: #C45B3B;
+  --agent-codex: #1F7A73;
+  --agent-agy: #364980;
+  --agent-jev: #B86B11;
+  --agent-tokenplan: #5E548E;
+  --agent-system: #5C6066;
+
+  --status-running: #0A84FF;
+  --status-success: #28A745;
+  --status-waiting: #FF9500;
+  --status-error: #FF3B30;
+  --status-muted: #6E6E73;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, monospace;
+  --fs-caption: 11px;
+  --fs-footnote: 12px;
+  --fs-body: 13px;
+  --fs-headline: 13px;
+  --fs-title3: 15px;
+  --fs-title2: 17px;
+  --fs-title1: 22px;
+  --lh-tight: 1.25;
+  --lh-body: 1.45;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  --float-gap: 12px;
+  --toolbar-h: 46px;
+  --sidebar-w: 244px;
+  --inspector-w: 332px;
+  --drawer-h: 184px;
+  --hit-min: 28px;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+}
